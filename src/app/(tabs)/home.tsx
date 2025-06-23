@@ -1,0 +1,55 @@
+import DescriptionTab from '@/components/DescriptionTab';
+import { FocusAnimatedView } from '@/components/FocusAnimatedView';
+import HeaderTabs from '@/components/HeaderTabs';
+import ListCategories from '@/components/ListCategories';
+import ListDestinations from '@/components/ListDestinations';
+import { texts } from '@/database/texts';
+import { useState } from 'react';
+import { StyleSheet, View, ScrollView } from 'react-native';
+
+export default function Home() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  return (
+    <FocusAnimatedView style={styles.centered}>
+      <View style={styles.container}>
+        <HeaderTabs text={texts.en.discover} />
+        <DescriptionTab>
+          <ScrollView contentContainerStyle={styles.containerScroll}>
+            <ListCategories
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+            />
+            <ListDestinations
+              key={selectedCategory}
+              selectedCategory={selectedCategory}
+            />
+          </ScrollView>
+        </DescriptionTab>
+      </View>
+    </FocusAnimatedView>
+  );
+}
+
+const styles = StyleSheet.create({
+  centered: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+  },
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'relative',
+  },
+  containerScroll: {
+    marginTop: 10,
+  },
+
+  text: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+});
