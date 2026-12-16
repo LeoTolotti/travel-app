@@ -1,69 +1,73 @@
-# ❄️ Travel App – Winter Holiday Booking Platform
+# ❄️ Travel App: Winter Holiday Booking
 
-Personal project developed over a free weekend to enhance front-end skills and explore mobile UI/UX patterns.
+A mobile app to discover and book winter holiday packages, built with **React Native**, **Expo** and **TypeScript**. Built over a weekend as a UI/UX study: smooth animations, tab navigation and well-organised static data.
 
-This application was designed and tested using the iPhone 16 Pro emulator, providing a modern and responsive experience tailored for high-end mobile devices.
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo_53-000020?style=flat-square&logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
+![Reanimated](https://img.shields.io/badge/Reanimated-6E44FF?style=flat-square)
 
-# Description
-
-Travel App is a modern application designed to help users discover and book winter vacation packages. The platform showcases a curated selection of tourist destinations from around the world, highlighting key activities, scenic views, and unique experiences — all within an engaging interface featuring smooth scroll animations and dynamic loading for a seamless user experience.
-
-The main goal of this project is to explore UI/UX concepts, front-end animations, and efficient handling of static data in a scalable and elegant way.
-
-# Features
-
-    •🗺️ Winter destination listings with images and descriptions
-    •🔍 Filter system by trip type (ski, adventure, luxury, etc.)
-    •💵 Price display (USD)
-    •🌍 Multi-language support (currently English)
-    •⚡ Scroll and loading animations
-    •❤️ Favorites system
-    •📖 Simulated travel history
-    •⚙️ Settings screen
-
-# Visual Preview
-
-Below are some screenshots showcasing the app interface and interactions:
+## 📱 Preview
 
 <p float="left">
   <img src="https://github.com/user-attachments/assets/12699a43-9462-4c6b-a700-12a3a494b9b6" width="200" />
-  <img src="https://github.com/user-attachments/assets/f5d3dde5-bfbd-4d21-8bef-d6c29a2b4ce3" width="200" /> 
-  <img src="https://github.com/user-attachments/assets/b61885d1-40ac-4907-93dc-8cf08551592c" width="200" /> 
-  <img src="https://github.com/user-attachments/assets/600a7c5e-9b4b-454b-8803-d039ebd88bff" width="200" /> 
+  <img src="https://github.com/user-attachments/assets/f5d3dde5-bfbd-4d21-8bef-d6c29a2b4ce3" width="200" />
+  <img src="https://github.com/user-attachments/assets/b61885d1-40ac-4907-93dc-8cf08551592c" width="200" />
+  <img src="https://github.com/user-attachments/assets/600a7c5e-9b4b-454b-8803-d039ebd88bff" width="200" />
   <img src="https://github.com/user-attachments/assets/a7dd84b9-070b-4c36-8483-f04a8a97b9f9" width="200" />
 </p>
 
----
-
-### Video Preview
+**Demo video:**
 
 https://github.com/user-attachments/assets/ac85e064-dddd-4221-a03e-aac4c0eea530
 
+## ✨ Features
 
+- 🗺️ Winter destinations with images, descriptions and ratings
+- 🔍 Category filters (ski, adventure, luxury and more)
+- 📅 Calendar to pick travel dates
+- ❤️ Favourites and a simulated travel history
+- ⚡ Scroll and entrance animations, cached images
+- 🧭 Tab navigation with Expo Router: Home, Search, Calendar, Profile
 
+## 🛠 Tech stack
 
+| Area | Libraries |
+|---|---|
+| Framework | React Native 0.79, Expo 53, Expo Router 5 (file-based routing) |
+| Language | TypeScript |
+| Animation | React Native Reanimated, React Native Animatable |
+| UI | React Native Calendars, Expo Google Fonts, vector icons |
+| Monetisation | Google Mobile Ads (interstitial example) |
 
-📦 Installation and Usage
+## 🧱 Project structure
 
 ```
-# Clone the repository
+src/
+├─ app/             # Screens (Expo Router)
+│  ├─ (tabs)/       # Home, Search, Calendar, Profile
+│  ├─ welcome.tsx
+│  └─ _layout.tsx
+├─ components/      # Reusable UI: cards, lists, modals, rating, tabs
+├─ database/        # Static destination data and texts
+└─ utils/           # Colors, routes, URLs
+```
+
+## 🚀 Getting started
+
+```bash
 git clone https://github.com/LeoTolotti/travel-app.git
-
-# Navigate to the project folder
 cd travel-app
-
-# Install dependencies
 npm install
-
-# Run the project
 npx expo start
 ```
 
-# Notes
+Open it in Expo Go, or in an iOS simulator / Android emulator.
 
-This is a personal project created for learning and technical improvement purposes. No real commercial data is used.
+## 📝 Notes
 
-# Author
+A personal study project: all destinations and prices are mock data.
 
-Developed by Leonardo Tolotti
-LinkedIn | Portfolio
+---
+
+Built by [Leonardo Tolotti](https://www.linkedin.com/in/leonardotolotti).
