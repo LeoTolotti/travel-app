@@ -77,6 +77,30 @@ npm run typecheck
 
 A personal study project: all destinations and prices are mock data.
 
+## 🧠 Technical decisions
+
+- **Expo Router** for file-based navigation with typed routes.
+- **Typed static data** (`src/database`) with pure helpers for filtering, search, prices and ratings, which keeps the screens thin and the logic unit-tested.
+- **expo-image with a disk cache** for the remote photos, replacing an unmaintained library whose cache never worked.
+- **Accessibility labels** on interactive elements, which also make the component tests read like user actions.
+
+## ⚠️ Known limitations
+
+- **No backend**: destinations and prices are static mock data, and "Buy now" only closes the modal.
+- **Favorites are kept in memory** and reset when the app restarts.
+- **The calendar is not connected to bookings**, and the profile options (favorites, history, settings) are display only.
+- **Ads use Google's test IDs in development**; the production ad unit is hardcoded.
+
+## 🔮 Roadmap
+
+- Persist favorites on the device
+- Connect the calendar to the booking flow
+- A small API for destinations and bookings
+
+## 📄 License
+
+MIT. See [LICENSE](LICENSE).
+
 ---
 
 Built by [Leonardo Tolotti](https://www.linkedin.com/in/leonardotolotti).
