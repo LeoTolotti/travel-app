@@ -5,7 +5,9 @@ import HeaderTabs from '@/components/HeaderTabs';
 import ModalSelected from '@/components/ModalSelected';
 import { winterDestinations } from '@/database/destinations';
 import { texts } from '@/database/texts';
-import { useEffect, useRef, useState } from 'react';
+import type { Destination } from '@/types/destination';
+import { searchDestinations } from '@/utils/destination';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -14,36 +16,22 @@ import {
   Dimensions,
 } from 'react-native';
 const { width: screenWidth } = Dimensions.get('window');
-type Destination = (typeof winterDestinations)[number];
 
 export default function Search() {
   const [searchText, setSearchText] = useState('');
-  const [filteredData, setFilteredData] = useState(winterDestinations);
   const inputRef = useRef<TextInput>(null);
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
-  useEffect(() => {
-    const filtered = winterDestinations.filter(
-      (item) =>
-        item.name.toLowerCase().includes(searchText.toLowerCase()) ||
-        item.categories.some((category) =>
-          category.toLowerCase().includes(searchText.toLowerCase()),
-        ),
-    );
-    setFilteredData(filtered);
-  }, [searchText]);
+  const filteredData = useMemo(
+    () => searchDestinations(winterDestinations, searchText),
+    [searchText],
+  );
 
   const [selectedDestination, setSelectedDestination] =
     useState<Destination | null>(null);
-  const [modalVisible, setModalVisible] = useState(false);
-
-  const openModal = (destination: Destination) => {
-    setSelectedDestination(destination);
-    setModalVisible(true);
-  };
 
   return (
     <FocusAnimatedView style={styles.centered}>
@@ -63,11 +51,11 @@ export default function Search() {
                 showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
               >
-                {filteredData.map((item, index) => (
+                {filteredData.map((item) => (
                   <CardLocations
                     destiny={item}
-                    openModal={openModal}
-                    key={index}
+                    openModal={setSelectedDestination}
+                    key={item.id}
                   />
                 ))}
               </ScrollView>
@@ -76,9 +64,8 @@ export default function Search() {
         </View>
 
         <ModalSelected
-          modalVisible={modalVisible}
           selectedDestination={selectedDestination}
-          setModalVisible={setModalVisible}
+          onClose={() => setSelectedDestination(null)}
         />
       </>
     </FocusAnimatedView>

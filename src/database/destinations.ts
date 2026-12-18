@@ -1,4 +1,6 @@
-export const winterDestinations = [
+import type { Destination } from '@/types/destination';
+
+export const winterDestinations: Destination[] = [
   {
     id: 1,
     name: 'Zermatt, Switzerland',

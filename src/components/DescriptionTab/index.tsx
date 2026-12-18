@@ -1,4 +1,3 @@
-import { Colors } from '@/utils/colors';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { heightHeader } from '../HeaderTabs';

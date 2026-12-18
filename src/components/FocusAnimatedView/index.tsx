@@ -11,7 +11,7 @@ export const FocusAnimatedView: React.FC<Props> = ({ children, style }) => {
   const scaleAnim = useRef(new Animated.Value(0.8)).current;
   const opacityAnim = useRef(new Animated.Value(0)).current;
 
-  const animateIn = () => {
+  const animateIn = useCallback(() => {
     scaleAnim.setValue(0.8);
     opacityAnim.setValue(0);
 
@@ -28,13 +28,10 @@ export const FocusAnimatedView: React.FC<Props> = ({ children, style }) => {
         useNativeDriver: true,
       }),
     ]).start();
-  };
+  }, [scaleAnim, opacityAnim]);
 
-  useFocusEffect(
-    useCallback(() => {
-      animateIn();
-    }, []),
-  );
+  // Replays the entrance animation every time the screen gains focus
+  useFocusEffect(animateIn);
 
   return (
     <Animated.View

@@ -1,31 +1,46 @@
 import { Colors } from '@/utils/colors';
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 interface Props {
   count: number;
   setCount: React.Dispatch<React.SetStateAction<number>>;
+  min?: number;
+  /** Used for screen readers, e.g. "Travelers" */
+  label?: string;
 }
 
-export default function CounterButton({ count, setCount }: Props) {
+export default function CounterButton({
+  count,
+  setCount,
+  min = 0,
+  label = 'Quantity',
+}: Props) {
   return (
     <View style={styles.container}>
       <TouchableOpacity
-        style={styles.button}
-        onPress={() => setCount(count > 0 ? count - 1 : 0)}
+        style={[styles.button, count <= min && styles.disabled]}
+        onPress={() => setCount((value) => Math.max(min, value - 1))}
+        disabled={count <= min}
         activeOpacity={0.3}
+        accessibilityRole="button"
+        accessibilityLabel={`Decrease ${label.toLowerCase()}`}
       >
         <Text style={styles.symbol}>-</Text>
       </TouchableOpacity>
 
       <View style={styles.countBox}>
-        <Text style={styles.count}>{count}</Text>
+        <Text style={styles.count} accessibilityLabel={`${label}: ${count}`}>
+          {count}
+        </Text>
       </View>
 
       <TouchableOpacity
         style={styles.button}
-        onPress={() => setCount(count + 1)}
+        onPress={() => setCount((value) => value + 1)}
         activeOpacity={0.3}
+        accessibilityRole="button"
+        accessibilityLabel={`Increase ${label.toLowerCase()}`}
       >
         <Text style={styles.symbol}>+</Text>
       </TouchableOpacity>
@@ -50,6 +65,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 2,
+  },
+  disabled: {
+    opacity: 0.4,
   },
   symbol: {
     fontSize: 20,

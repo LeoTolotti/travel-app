@@ -6,7 +6,7 @@ import {
 import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback } from 'react';
-import { Dimensions, View } from 'react-native';
+import { View } from 'react-native';
 
 SplashScreen.preventAutoHideAsync();
 

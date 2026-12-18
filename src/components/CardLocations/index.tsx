@@ -1,8 +1,6 @@
-import { winterDestinations } from '@/database/destinations';
+import type { Destination } from '@/types/destination';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, Image, View } from 'react-native';
-
-type Destination = (typeof winterDestinations)[number];
 
 interface Props {
   destiny: Destination;

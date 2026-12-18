@@ -9,6 +9,8 @@ export const texts = {
     searchPlaceholder: 'Search...',
     description: 'Description',
     buyNow: 'Buy now',
+    days: 'days',
+    travelers: 'Travelers',
     favorites: 'Favorites',
     travelHistory: 'Travel History',
     settings: 'Settings',

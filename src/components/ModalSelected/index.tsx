@@ -9,36 +9,44 @@ import {
   View,
 } from 'react-native';
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
-const borderRadiusTop = Math.min(screenWidth, screenHeight) * 0.15;
-
-import { winterDestinations } from '@/database/destinations';
 import { Colors } from '@/utils/colors';
 import CounterButton from '@/components/CounterButton';
 import { useState } from 'react';
-import CachedImage from '../CachedImage';
+import CachedImage from '@/components/CachedImage';
 import { texts } from '@/database/texts';
-type Destination = (typeof winterDestinations)[number];
+import type { Destination } from '@/types/destination';
+import { formatPrice, splitName } from '@/utils/destination';
+
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+const borderRadiusTop = Math.min(screenWidth, screenHeight) * 0.15;
 
 interface Props {
-  modalVisible: boolean;
-  setModalVisible: (visible: boolean) => void;
+  /** The modal is open while a destination is selected */
   selectedDestination: Destination | null;
+  onClose: () => void;
 }
 
-export default function ModalSelected({
-  modalVisible,
-  setModalVisible,
-  selectedDestination,
-}: Props) {
-  const [count, setCount] = useState<number>(0);
+export default function ModalSelected({ selectedDestination, onClose }: Props) {
+  const [travelers, setTravelers] = useState(1);
+
+  const close = () => {
+    setTravelers(1);
+    onClose();
+  };
 
   return (
-    <Modal visible={modalVisible} animationType="slide" transparent={false}>
+    <Modal
+      visible={selectedDestination !== null}
+      animationType="slide"
+      transparent={false}
+      onRequestClose={close}
+    >
       <View style={styles.modalContainer}>
         <TouchableOpacity
-          onPress={() => setModalVisible(false)}
+          onPress={close}
           style={styles.closeButton}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
         >
           <Ionicons name="close" size={32} color="#000" />
         </TouchableOpacity>
@@ -53,21 +61,26 @@ export default function ModalSelected({
               <View style={styles.boxDescription}>
                 <View>
                   <Text style={styles.modalTitle}>
-                    {selectedDestination.name.split(',')[0]}
+                    {splitName(selectedDestination.name).place}
                   </Text>
                   <Text style={styles.modalText}>
                     <Ionicons name="location-outline" />{' '}
-                    {selectedDestination.name.split(',')[1]}
+                    {splitName(selectedDestination.name).country}
                   </Text>
                   <StarRating rating={selectedDestination.rating} />
                 </View>
 
                 <View style={styles.boxCount}>
-                  <CounterButton count={count} setCount={setCount} />
+                  <CounterButton
+                    count={travelers}
+                    setCount={setTravelers}
+                    min={1}
+                    label={texts.en.travelers}
+                  />
 
                   <Text style={styles.modalText}>
                     <Ionicons name="time-outline" /> {selectedDestination.days}{' '}
-                    dias
+                    {texts.en.days}
                   </Text>
                 </View>
 
@@ -80,18 +93,16 @@ export default function ModalSelected({
               </View>
 
               <View style={styles.boxBuy}>
-                <Text style={styles.modalTitle}>
-                  {new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: 'USD',
-                  }).format(selectedDestination.price * count)}
+                <Text
+                  style={styles.modalTitle}
+                  accessibilityLabel="Total price"
+                >
+                  {formatPrice(selectedDestination.price * travelers)}
                 </Text>
                 <TouchableOpacity
-                  onPress={() => {
-                    setModalVisible(false);
-                    setCount(0);
-                  }}
+                  onPress={close}
                   style={styles.buyButton}
+                  accessibilityRole="button"
                 >
                   <Text style={styles.textButton}>{texts.en.buyNow}</Text>
                 </TouchableOpacity>
@@ -165,7 +176,7 @@ const styles = StyleSheet.create({
     top: 40,
     right: 20,
     zIndex: 10,
-    borderRadius: '100%',
+    borderRadius: 999,
     backgroundColor: Colors.snow,
   },
 });
