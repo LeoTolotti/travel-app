@@ -1,19 +1,21 @@
-import FastImage from 'expo-fast-image';
-import { ImageStyle } from 'react-native';
+import { Image } from 'expo-image';
+import type { ImageStyle, StyleProp } from 'react-native';
 
+/** Remote image cached on disk after the first load. */
 export default function CachedImage({
   uri,
   style,
 }: {
   uri: string;
-  style?: ImageStyle;
+  style?: StyleProp<ImageStyle>;
 }) {
   return (
-    <FastImage
+    <Image
       source={{ uri }}
       style={style}
-      cache="immutable"
-      resizeMode="cover"
+      cachePolicy="disk"
+      contentFit="cover"
+      transition={200}
     />
   );
 }
