@@ -2,6 +2,7 @@
 
 A mobile app to discover and book winter holiday packages, built with **React Native**, **Expo** and **TypeScript**. Built over a weekend as a UI/UX study: smooth animations, tab navigation and well-organised static data.
 
+[![CI](https://github.com/LeoTolotti/winter-travel-app/actions/workflows/ci.yml/badge.svg)](https://github.com/LeoTolotti/winter-travel-app/actions/workflows/ci.yml)
 ![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Expo](https://img.shields.io/badge/Expo_53-000020?style=flat-square&logo=expo&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
@@ -32,13 +33,13 @@ https://github.com/user-attachments/assets/ac85e064-dddd-4221-a03e-aac4c0eea530
 
 ## 🛠 Tech stack
 
-| Area | Libraries |
-|---|---|
-| Framework | React Native 0.79, Expo 53, Expo Router 5 (file-based routing) |
-| Language | TypeScript |
-| Animation | React Native Reanimated, React Native Animatable |
-| UI | React Native Calendars, Expo Google Fonts, vector icons |
-| Monetisation | Google Mobile Ads (interstitial example) |
+| Area         | Libraries                                                      |
+| ------------ | -------------------------------------------------------------- |
+| Framework    | React Native 0.79, Expo 53, Expo Router 5 (file-based routing) |
+| Language     | TypeScript                                                     |
+| Animation    | React Native Reanimated, React Native Animatable               |
+| UI           | React Native Calendars, Expo Google Fonts, vector icons        |
+| Monetisation | Google Mobile Ads (interstitial example)                       |
 
 ## 🧱 Project structure
 
@@ -49,20 +50,28 @@ src/
 │  ├─ welcome.tsx
 │  └─ _layout.tsx
 ├─ components/      # Reusable UI: cards, lists, modals, rating, tabs
+├─ types/           # Shared types (Destination)
+├─ __tests__/       # Unit and component tests
 ├─ database/        # Static destination data and texts
-└─ utils/           # Colors, routes, URLs
+└─ utils/           # Colors, routes, URLs and destination helpers
 ```
 
 ## 🚀 Getting started
 
 ```bash
-git clone https://github.com/LeoTolotti/travel-app.git
-cd travel-app
+git clone https://github.com/LeoTolotti/winter-travel-app.git
+cd winter-travel-app
 npm install
 npx expo start
 ```
 
 Open it in Expo Go, or in an iOS simulator / Android emulator.
+
+```bash
+npm test          # unit and component tests
+npm run lint      # ESLint (Expo config) + Prettier check with format:check
+npm run typecheck
+```
 
 ## 📝 Notes
 
